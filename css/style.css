@@ -31,6 +31,7 @@ body{
 }
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
+.text-link{text-decoration:underline;text-underline-offset:3px}
 ::selection{background:var(--accent);color:#fff}
 
 html.sans-display .hero-title,html.sans-display .section-title,html.sans-display .hero-end-text,

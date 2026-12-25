@@ -314,6 +314,8 @@ window.SITE_CONFIG_READY = (async () => {
 
   /* ── packages page ── */
   const pp = cfg.packagesPage || {};
+  // package features are plain text in the config, so partner names get their link here
+  const linkPartners = s => s.replace(/Beyond the Aisle/i, m => `<a class="text-link" href="https://itsbeyondtheaisle.com/" target="_blank" rel="noopener">${m}</a>`);
   const pkgGrid = document.querySelector('.packages-page .packages-grid');
   if (pkgGrid && Array.isArray(pp.packages)) {
     pkgGrid.innerHTML = pp.packages.map(p => `
@@ -321,7 +323,7 @@ window.SITE_CONFIG_READY = (async () => {
         ${p.flag ? `<span class="pkg-flag">${esc(p.flag)}</span>` : ''}
         <h3>${esc(p.name)}</h3>
         <p class="pkg-price"><span>from</span> ${esc(p.price)}</p>
-        <ul>${(p.features || []).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+        <ul>${(p.features || []).map(f => `<li>${linkPartners(esc(f))}</li>`).join('')}</ul>
         <a class="pkg-btn" href="index.html#inquire">${esc(cfg.text?.navInquire || 'Inquire')}</a>
       </article>`).join('');
   }
